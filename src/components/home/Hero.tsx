@@ -1,5 +1,5 @@
-import { useRef } from 'react'
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
+import { useEffect, useRef } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { hero } from '../../lib/content'
 import { openWhatsApp } from '../../lib/links'
 import Button from '../common/Button'
@@ -9,22 +9,36 @@ import styles from './Hero.module.css'
 export default function Hero() {
   const reduceMotion = useReducedMotion()
   const wrapRef = useRef<HTMLDivElement>(null)
-  const mx = useMotionValue(0)
-  const my = useMotionValue(0)
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [6, -6]), { stiffness: 150, damping: 20 })
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-6, 6]), { stiffness: 150, damping: 20 })
 
-  function onMouseMove(e: React.MouseEvent) {
-    if (reduceMotion || !wrapRef.current) return
-    const rect = wrapRef.current.getBoundingClientRect()
-    mx.set((e.clientX - rect.left) / rect.width - 0.5)
-    my.set((e.clientY - rect.top) / rect.height - 0.5)
-  }
+  // Pointer-parallax tilt: plain DOM + CSS custom properties, no framer-motion.
+  // Desktop-with-mouse only — touch devices never fire mousemove, so this
+  // stays fully inert (zero cost) on mobile rather than paying for spring
+  // physics setup that would never visually fire there.
+  useEffect(() => {
+    const el = wrapRef.current
+    if (!el || reduceMotion) return
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
 
-  function onMouseLeave() {
-    mx.set(0)
-    my.set(0)
-  }
+    function onMouseMove(e: MouseEvent) {
+      const rect = el!.getBoundingClientRect()
+      const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -12
+      const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 12
+      el!.style.setProperty('--tilt-rx', `${rx}deg`)
+      el!.style.setProperty('--tilt-ry', `${ry}deg`)
+    }
+
+    function onMouseLeave() {
+      el!.style.setProperty('--tilt-rx', '0deg')
+      el!.style.setProperty('--tilt-ry', '0deg')
+    }
+
+    el.addEventListener('mousemove', onMouseMove)
+    el.addEventListener('mouseleave', onMouseLeave)
+    return () => {
+      el.removeEventListener('mousemove', onMouseMove)
+      el.removeEventListener('mouseleave', onMouseLeave)
+    }
+  }, [reduceMotion])
 
   return (
     <section className={styles.hero}>
@@ -47,18 +61,10 @@ export default function Hero() {
         </div>
       </motion.div>
 
-      <div
-        ref={wrapRef}
-        className={styles.imageWrap}
-        onMouseMove={onMouseMove}
-        onMouseLeave={onMouseLeave}
-      >
-        <motion.div
-          className={styles.tiltInner}
-          style={reduceMotion ? undefined : { rotateX, rotateY, transformPerspective: 900 }}
-        >
+      <div ref={wrapRef} className={styles.imageWrap}>
+        <div className={styles.tiltInner}>
           <ScrimImage base="hero" alt={hero.imageAlt} eager scrim="left" className={styles.heroImage} />
-        </motion.div>
+        </div>
       </div>
     </section>
   )

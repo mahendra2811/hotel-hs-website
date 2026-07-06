@@ -20,6 +20,14 @@
   height: 100%;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .tiltInner {
+    transform: perspective(var(--tilt-perspective)) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+    transition: transform var(--dur-med) var(--ease-out);
+    will-change: transform;
+  }
+}
+
 .heroImage {
   aspect-ratio: 4 / 5;
 }
