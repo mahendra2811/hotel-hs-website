@@ -1,0 +1,15 @@
+.root {
+  position: fixed;
+  left: var(--sp-4);
+  right: calc(56px + var(--sp-8) + var(--sp-4));
+  bottom: calc(var(--sp-4) + var(--safe-bottom));
+  z-index: var(--z-sticky);
+  filter: drop-shadow(var(--shadow-card));
+}
+
+@media (min-width: 768px) {
+  .root {
+    right: auto;
+    width: auto;
+  }
+}

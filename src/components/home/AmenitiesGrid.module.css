@@ -1,0 +1,29 @@
+.amenities {
+  padding: var(--section-pad-y) var(--container-pad-x);
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-4);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: var(--sp-6);
+  }
+}
+
+.footnote {
+  text-align: center;
+  font-size: var(--fs-small);
+  color: var(--text-faint);
+  margin-top: var(--sp-8);
+}

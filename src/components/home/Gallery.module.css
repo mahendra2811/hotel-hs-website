@@ -1,0 +1,24 @@
+.gallery {
+  padding: var(--section-pad-y) var(--container-pad-x);
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-4);
+}
+
+.cell {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.cell:hover {
+  transform: scale(1.02);
+}

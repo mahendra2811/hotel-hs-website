@@ -1,0 +1,6 @@
+/* Layout shell — final. */
+.main {
+  min-height: 100vh;
+  /* Reserve space so the bottom sticky CTAs never overlap page content. */
+  padding-bottom: var(--sticky-clearance);
+}

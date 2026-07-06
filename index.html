@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Hotel Hidden Stay — Couple Friendly Hotel in Jodhpur | Rooms from ₹799</title>
+    <meta
+      name="description"
+      content="Couple friendly hotel in Jodhpur with 100% private, safe & secure budget rooms from ₹799. Short stay 3–7 hours or overnight, local ID accepted. Book on WhatsApp."
+    />
+    <meta name="theme-color" content="#1A0A0F" />
+    <link rel="icon" type="image/png" href="/brand/logo.png" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hotel Hidden Stay" />
+    <meta property="og:title" content="Hotel Hidden Stay — Couple Friendly Hotel in Jodhpur" />
+    <meta
+      property="og:description"
+      content="Private, safe & couple friendly short-stay rooms in Jodhpur from ₹799. Local ID accepted. Book on WhatsApp."
+    />
+    <meta property="og:url" content="https://hotelhiddenstay.com/" />
+    <meta property="og:image" content="https://hotelhiddenstay.com/images/hero-desktop.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts: Cormorant Garamond (display) + Jost (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Hero image preloads (matches ScrimImage 768px breakpoint) -->
+    <link rel="preload" as="image" href="/images/hero-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/hero-desktop.webp" media="(min-width: 768px)" fetchpriority="high" />
+
+    <!-- GA4: loaded from src/lib/analytics.ts via VITE_GA4_ID (see .env.example).
+         Unset → no script, no request at all. -->
+
+    <!-- JSON-LD Hotel schema. NOTE: geo coordinates are approximate (Masuriya, Jodhpur) —
+         replace with exact rooftop coordinates when available. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Hotel",
+        "name": "Hotel Hidden Stay",
+        "url": "https://hotelhiddenstay.com",
+        "telephone": "+919610868012",
+        "email": "hotelhiddenstay@gmail.com",
+        "priceRange": "₹799+",
+        "image": "https://hotelhiddenstay.com/images/hero-desktop.webp",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "A-1, 1st Floor, UIT Colony, Masuriya, near Dalhe Khan Ki Chaki Circle",
+          "addressLocality": "Jodhpur",
+          "addressRegion": "Rajasthan",
+          "postalCode": "342003",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 26.2774,
+          "longitude": 73.0067
+        },
+        "hasMap": "https://maps.app.goo.gl/62b2biFJzYKE5zdu5",
+        "amenityFeature": [
+          { "@type": "LocationFeatureSpecification", "name": "High-speed WiFi", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Secure parking", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "24/7 CCTV in common areas", "value": true }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+.trust {
+  background: var(--bg-panel);
+  padding: var(--section-pad-y) var(--container-pad-x);
+}
+
+.grid {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-6);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

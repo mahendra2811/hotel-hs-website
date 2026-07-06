@@ -1,0 +1,206 @@
+/* =====================================================================
+   Hotel Hidden Stay — design tokens + global resets (single source)
+   Components use CSS Modules and consume ONLY these variables.
+   NEVER write raw hex values inside component styles.
+
+   Breakpoints (cannot be CSS vars — copy these literals into @media):
+     360  = base, mobile-first (write base styles for this)
+     768  = @media (min-width: 768px)   tablet
+     1024 = @media (min-width: 1024px)  laptop
+     1440 = @media (min-width: 1440px)  wide
+   ===================================================================== */
+
+:root {
+  /* ---- Brand palette (verbatim, A3) ---- */
+  --bg-deep: #1a0a0f;
+  --bg-panel: #2a1118;
+  --wine: #3b0a14;
+  --rose: #b3243a;
+  --rose-bright: #d9425a;
+  --gold: #c9a15a;
+  --gold-soft: #e3c990;
+  --blush: #f3d9dc;
+  --cream: #faf3ed;
+  --ink: #241014;
+  --whatsapp: #25d366;
+
+  /* ---- Functional / derived ---- */
+  --text-primary: var(--cream);
+  --text-muted: rgba(250, 243, 237, 0.72);
+  --text-faint: rgba(250, 243, 237, 0.55);
+  --border-soft: rgba(201, 161, 90, 0.25); /* gold hairlines */
+  --scrim-left: linear-gradient(
+    90deg,
+    rgba(26, 10, 15, 0.94) 0%,
+    rgba(26, 10, 15, 0.6) 50%,
+    rgba(26, 10, 15, 0) 100%
+  );
+  --scrim-bottom: linear-gradient(180deg, rgba(26, 10, 15, 0) 0%, rgba(26, 10, 15, 0.88) 100%);
+  --scrim-solid-top: linear-gradient(180deg, rgba(26, 10, 15, 1) 60%, rgba(26, 10, 15, 0) 100%);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --shadow-lift: 0 12px 40px rgba(179, 36, 58, 0.35);
+  --gradient-cta: linear-gradient(135deg, var(--rose) 0%, var(--rose-bright) 60%, var(--gold) 140%);
+
+  /* ---- Typography ----
+     Display: Cormorant Garamond (headings, prices)
+     Body:    Jost (everything else)
+     Loaded from Google Fonts in index.html / lp.html with display=swap. */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Type scale — clamps cover 360 → 1440 so components rarely need
+     font-size media overrides. */
+  --fs-h1: clamp(2.125rem, 6vw + 0.5rem, 3.75rem);
+  --fs-h2: clamp(1.625rem, 4vw + 0.4rem, 2.5rem);
+  --fs-h3: clamp(1.25rem, 2vw + 0.4rem, 1.625rem);
+  --fs-lead: clamp(1.0625rem, 1vw + 0.75rem, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-tiny: 0.75rem;
+  --fs-eyebrow: 0.8125rem; /* always uppercase + tracked */
+  --fs-price: clamp(2.5rem, 7vw, 4rem);
+  --lh-tight: 1.1;
+  --lh-snug: 1.3;
+  --lh-body: 1.6;
+  --ls-eyebrow: 0.18em;
+  --fw-display: 600;
+  --fw-body: 400;
+  --fw-medium: 500;
+
+  /* ---- Spacing scale (4/8/12/16/24/32/48/64) ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --section-pad-y: clamp(48px, 8vw, 96px);
+  --container-max: 1200px;
+  --container-pad-x: clamp(16px, 4vw, 32px);
+
+  /* ---- Radius ---- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* ---- Z-index map (do not invent new layers) ---- */
+  --z-navbar: 50;
+  --z-sticky: 60;
+  --z-lightbox: 100;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 320ms;
+  --dur-slow: 600ms;
+
+  /* ---- 3D flourish (CSS only, NO three.js) ---- */
+  --tilt-perspective: 900px; /* parent: perspective(var(--tilt-perspective)) */
+  --tilt-max: 6deg; /* max rotateX/rotateY on hero card / button lift */
+
+  /* ---- Safe areas & sticky CTAs ---- */
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* Every page must pad its bottom by this so sticky CTAs never cover content */
+  --sticky-clearance: calc(84px + var(--safe-bottom));
+
+  color-scheme: dark;
+}
+
+/* ===================== global resets ===================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  line-height: var(--lh-tight);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+img,
+picture,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--rose);
+  color: var(--cream);
+}
+
+/* Reduced motion: kill all non-essential animation globally.
+   Components may still add their own guards for JS-driven motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

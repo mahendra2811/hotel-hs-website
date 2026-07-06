@@ -1,0 +1,66 @@
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(72px + var(--sp-8)) var(--container-pad-x) var(--sp-8);
+}
+
+.priceReminder {
+  font-size: var(--fs-small);
+  color: var(--gold-soft);
+  margin-bottom: var(--sp-8);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-8);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.field label {
+  font-size: var(--fs-small);
+  color: var(--gold-soft);
+}
+
+.field input,
+.field select {
+  background: var(--bg-deep);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-3);
+  color: var(--text-primary);
+  width: 100%;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--gold);
+  outline: none;
+}
+
+.error {
+  font-size: var(--fs-small);
+  color: var(--rose-bright);
+}
+
+.privacyNote {
+  font-size: var(--fs-small);
+  color: var(--text-faint);
+  text-align: center;
+}

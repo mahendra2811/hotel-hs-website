@@ -1,0 +1,78 @@
+.pricing {
+  position: relative;
+  padding: var(--section-pad-y) var(--container-pad-x);
+  display: flex;
+  justify-content: center;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  width: 100%;
+  background: rgba(42, 17, 24, 0.92);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--sp-8);
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: var(--sp-2);
+}
+
+.heading {
+  font-size: var(--fs-h2);
+  color: var(--text-primary);
+  margin-bottom: var(--sp-6);
+}
+
+.priceLine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-4);
+}
+
+.qualifier {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-eyebrow);
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: var(--fs-price);
+  color: var(--gold-soft);
+}
+
+.duration {
+  color: var(--text-muted);
+}
+
+.extendedNote {
+  font-size: var(--fs-small);
+  color: var(--blush);
+  margin-bottom: var(--sp-3);
+}
+
+.reassurance {
+  font-size: var(--fs-small);
+  color: var(--text-faint);
+  margin-bottom: var(--sp-6);
+}
