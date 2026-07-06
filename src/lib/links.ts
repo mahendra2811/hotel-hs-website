@@ -56,7 +56,19 @@ export function buildBookingMessage(d: BookingDetails): string {
     `• Duration: ${d.duration}`,
     `• Guests: ${d.guests}`,
     'Please confirm availability.',
+    '',
+    `(Sent via the booking form on ${site.domain})`,
   ].join('\n')
+}
+
+/** Accepts Indian mobile (10-digit) or landline-with-STD-code numbers, with an
+ *  optional +91/91/0 prefix and spaces/dashes/parens — relaxed on purpose. */
+export function isValidPhone(raw: string): boolean {
+  const digits = raw
+    .replace(/[\s\-()]/g, '')
+    .replace(/^\+?91/, '')
+    .replace(/^0/, '')
+  return /^\d{8,10}$/.test(digits)
 }
 
 /* ============================== tracked open helpers ============================== */

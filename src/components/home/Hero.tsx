@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { hero } from '../../lib/content'
-import { openWhatsApp } from '../../lib/links'
 import Button from '../common/Button'
 import ScrimImage from '../common/ScrimImage'
 import styles from './Hero.module.css'
@@ -52,7 +51,7 @@ export default function Hero() {
         <h1 className={styles.h1}>{hero.h1}</h1>
         <p className={styles.subhead}>{hero.subhead}</p>
         <div className={styles.ctaRow}>
-          <Button variant="whatsapp" size="lg" onClick={() => openWhatsApp(undefined, 'hero')}>
+          <Button variant="primary" size="lg" to="/booking">
             {hero.ctaPrimary}
           </Button>
           <Button variant="ghost" size="lg" href="#room">

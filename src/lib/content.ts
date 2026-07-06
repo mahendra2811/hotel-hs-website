@@ -60,9 +60,9 @@ export const site = {
   priceFrom: '₹799',
   priceFromQualifier: 'for 2–3 hours',
   eligibilityLine: '18+ couples welcome · Local ID accepted',
-  // Default message for generic WhatsApp CTAs (sticky, hero, final CTA)
+  // Default message for generic WhatsApp CTAs (sticky, contact)
   whatsappDefaultMessage:
-    'Hello Hotel Hidden Stay 👋 I would like to book a private stay. Could you share availability?',
+    'Hello Hotel Hidden Stay 👋 I would like to book a private stay. Could you share availability?\n\n(Sent via hotelhiddenstay.com)',
 } as const
 
 /* ============================== images ============================== */
@@ -115,7 +115,7 @@ export const hero = {
   h1: 'Your Private Escape in the Heart of Jodhpur',
   subhead:
     'A discreet, couple friendly hotel in Jodhpur with clean, comfortable rooms from ₹799 — book a short stay of 3–7 hours or overnight. Local ID accepted, privacy guaranteed.',
-  ctaPrimary: 'Book on WhatsApp',
+  ctaPrimary: 'Book Now',
   ctaSecondary: 'View the Room', // anchors to #room (RoomCarousel)
   imageAlt: 'Warmly lit private hotel room with a made bed and soft rose-gold ambience',
 } as const
@@ -304,7 +304,7 @@ export const booking = {
   sub: 'Fill this in and we will confirm on WhatsApp — it takes under a minute.',
   fields: {
     name: { label: 'Your name', placeholder: 'e.g. Rahul' },
-    phone: { label: 'Phone number', placeholder: '10-digit mobile number' },
+    phone: { label: 'Phone number', placeholder: 'Mobile or landline number' },
     date: { label: 'Date' },
     time: { label: 'Arrival time' },
     duration: { label: 'How long?' },
@@ -314,7 +314,7 @@ export const booking = {
   guestOptions: ['1', '2', '2 + extra bed'],
   errors: {
     name: 'Please tell us your name.',
-    phone: 'Enter a valid 10-digit mobile number.',
+    phone: 'Enter a valid phone number.',
     date: 'Pick a date from today onwards.',
     time: 'Pick an arrival time.',
     duration: 'Please choose a duration.',
@@ -358,7 +358,8 @@ export const cafePage = {
   orderNote: 'To order: message us on WhatsApp or call reception.',
   whatsappCta: 'Order on WhatsApp',
   callCta: 'Call Reception',
-  whatsappOrderMessage: 'Hello 👋 I am staying at Hotel Hidden Stay and would like to order from the cafe.',
+  whatsappOrderMessage:
+    'Hello 👋 I am staying at Hotel Hidden Stay and would like to order from the cafe.\n\n(Sent via hotelhiddenstay.com)',
 } as const
 
 /* ============================== 404 ============================== */
@@ -449,5 +450,5 @@ export const lpContent = {
   },
   finalLine: 'Your private stay in Jodhpur is one message away.',
   whatsappMessage:
-    'Hello Hotel Hidden Stay 👋 I saw your ad and would like to book a private stay. Could you share availability?',
+    'Hello Hotel Hidden Stay 👋 I saw your ad and would like to book a private stay. Could you share availability?\n\n(Sent via hotelhiddenstay.com)',
 } as const

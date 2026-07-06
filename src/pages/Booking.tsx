@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { booking } from '../lib/content'
-import { buildBookingMessage, openWhatsApp, trackBookingSubmit } from '../lib/links'
+import { buildBookingMessage, isValidPhone, openWhatsApp, trackBookingSubmit } from '../lib/links'
 import SectionHeading from '../components/common/SectionHeading'
 import Button from '../components/common/Button'
 import styles from './Booking.module.css'
@@ -30,8 +30,7 @@ export default function Booking() {
   function validate(): Partial<FormState> {
     const next: Partial<FormState> = {}
     if (!form.name.trim()) next.name = booking.errors.name
-    const phoneDigits = form.phone.replace(/[\s-]/g, '')
-    if (!/^[6-9]\d{9}$/.test(phoneDigits)) next.phone = booking.errors.phone
+    if (!isValidPhone(form.phone)) next.phone = booking.errors.phone
     if (!form.date || form.date < todayIso()) next.date = booking.errors.date
     if (!form.time) next.time = booking.errors.time
     if (!form.duration) next.duration = booking.errors.duration
@@ -48,7 +47,7 @@ export default function Booking() {
     openWhatsApp(
       buildBookingMessage({
         name: form.name.trim(),
-        phone: form.phone.replace(/[\s-]/g, ''),
+        phone: form.phone.trim(),
         date: form.date,
         time: form.time,
         duration: form.duration,
@@ -96,7 +95,7 @@ export default function Booking() {
           <input
             id="phone"
             type="tel"
-            inputMode="numeric"
+            inputMode="tel"
             placeholder={booking.fields.phone.placeholder}
             value={form.phone}
             onChange={(e) => field('phone', e.target.value)}
